@@ -6,8 +6,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-routing-module';
+import { App } from './app';
 
 // Angular Material
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -29,29 +29,29 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
 
 // Layout
-import { MenuLateralComponent } from './layout/menu-lateral/menu-lateral.component';
-import { CabecalhoComponent } from './layout/cabecalho/cabecalho.component';
+import { MenuLateral } from './layout/menu-lateral/menu-lateral';
+import { Cabecalho } from './layout/cabecalho/cabecalho';
 
 // Páginas
-import { PainelComponent } from './paginas/painel/painel.component';
-import { CompromissosComponent } from './paginas/compromissos/compromissos.component';
-import { CategoriasComponent } from './paginas/categorias/categorias.component';
-import { TarefasComponent } from './paginas/tarefas/tarefas.component';
-import { PerfilComponent } from './paginas/perfil/perfil.component';
+import { Painel } from './paginas/painel/painel';
+import { Compromissos } from './paginas/compromissos/compromissos';
+import { Categorias } from './paginas/categorias/categorias';
+import { Tarefas } from './paginas/tarefas/tarefas';
+import { Perfil } from './paginas/perfil/perfil';
 
-// Configuração do idioma
+// Idioma português brasileiro
 registerLocaleData(localePt);
 
 @NgModule({
   declarations: [
-    AppComponent,
-    MenuLateralComponent,
-    CabecalhoComponent,
-    PainelComponent,
-    CompromissosComponent,
-    CategoriasComponent,
-    TarefasComponent,
-    PerfilComponent
+    App,
+    MenuLateral,
+    Cabecalho,
+    Painel,
+    Compromissos,
+    Categorias,
+    Tarefas,
+    Perfil
   ],
 
   imports: [
@@ -84,7 +84,7 @@ registerLocaleData(localePt);
   ],
 
   bootstrap: [
-    AppComponent
+    App
   ]
 })
 export class AppModule { }
