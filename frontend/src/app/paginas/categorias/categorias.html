@@ -1,1 +1,143 @@
-<p>categorias works!</p>
+<div class="pagina-categorias">
+
+  <h1>Categorias</h1>
+
+  <p class="subtitulo">
+    Organize seus compromissos por categorias.
+  </p>
+
+  <mat-card class="bloco">
+
+    <h2>
+      {{ idEdicao === null ? 'Nova categoria' : 'Editar categoria' }}
+    </h2>
+
+    <form (ngSubmit)="salvar()">
+
+      <div class="formulario">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>Nome da categoria</mat-label>
+
+          <input
+            matInput
+            name="nome"
+            [(ngModel)]="nome"
+            placeholder="Ex: Faculdade"
+            required>
+
+        </mat-form-field>
+
+        <div class="campo-cor">
+
+          <label>Cor da categoria</label>
+
+          <input
+            type="color"
+            name="cor"
+            [(ngModel)]="cor">
+
+        </div>
+
+      </div>
+
+      <button
+        mat-flat-button
+        class="botao-roxo"
+        type="submit">
+
+        {{ idEdicao === null ? 'Cadastrar' : 'Salvar alterações' }}
+
+      </button>
+
+      @if (idEdicao !== null) {
+
+        <button
+          mat-button
+          type="button"
+          (click)="limpar()">
+
+          Cancelar
+
+        </button>
+
+      }
+
+    </form>
+
+  </mat-card>
+
+  <mat-card class="bloco">
+
+    <h2>Categorias cadastradas</h2>
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Cor</th>
+          <th>Nome</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (categoria of categorias; track categoria.id) {
+
+          <tr>
+
+            <td>
+              <span
+                class="amostra-cor"
+                [style.backgroundColor]="categoria.cor">
+              </span>
+            </td>
+
+            <td>{{ categoria.nome }}</td>
+
+            <td>
+
+              <button
+                mat-icon-button
+                title="Editar"
+                aria-label="Editar categoria"
+                (click)="editar(categoria)">
+
+                <mat-icon>edit</mat-icon>
+
+              </button>
+
+              <button
+                mat-icon-button
+                class="excluir"
+                title="Excluir"
+                aria-label="Excluir categoria"
+                (click)="excluir(categoria.id)">
+
+                <mat-icon>delete</mat-icon>
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        } @empty {
+
+          <tr>
+            <td colspan="3" class="vazio">
+              Nenhuma categoria cadastrada.
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </mat-card>
+
+</div>

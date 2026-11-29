@@ -8,17 +8,39 @@ import { Tarefas } from './paginas/tarefas/tarefas';
 import { Perfil } from './paginas/perfil/perfil';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'painel', pathMatch: 'full' },
-  { path: 'painel', component: Painel },
-  { path: 'compromissos', component: Compromissos },
-  { path: 'categorias', component: Categorias },
-  { path: 'tarefas', component: Tarefas },
-  { path: 'perfil', component: Perfil },
-  { path: '**', redirectTo: 'painel' }
+  {
+    path: '',
+    redirectTo: 'painel',
+    pathMatch: 'full'
+  },
+  {
+    path: 'painel',
+    component: Painel
+  },
+  {
+    path: 'compromissos',
+    component: Compromissos
+  },
+  {
+    path: 'categorias',
+    component: Categorias
+  },
+  {
+    path: 'tarefas',
+    component: Tarefas
+  },
+  {
+    path: 'perfil',
+    component: Perfil
+  },
+  {
+    path: '**',
+    redirectTo: 'painel'
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
