@@ -1,92 +1,319 @@
-<div class="cabecalho">
+<div class="pagina-painel">
 
-  <h1>Minha agenda</h1>
 
-  <button mat-flat-button
-          class="botao"
-          routerLink="/compromissos">
-    + Novo compromisso
-  </button>
 
-</div>
+    <div class="cabecalho">
 
-<div class="indicadores">
+        <div>
+            <h1>Olá, {{ nomeUsuario }}!</h1>
 
-  <mat-card class="indicador">
-    <p>Compromissos</p>
-    <h2>{{ totalCompromissos }}</h2>
-  </mat-card>
+            <p class="subtitulo data-atual">
+                {{ dataAtual }}
+            </p>
+        </div>
 
-  <mat-card class="indicador">
-    <p>Pendentes</p>
-    <h2>{{ tarefasPendentes }}</h2>
-  </mat-card>
+        <button mat-flat-button
+                class="botao"
+                routerLink="/compromissos">
 
-  <mat-card class="indicador">
-    <p>Concluídas</p>
-    <h2>{{ tarefasConcluidas }}</h2>
-  </mat-card>
+            <mat-icon>add</mat-icon>
+            Novo compromisso
 
-</div>
-
-<mat-card class="secao">
-
-  <h2>Próximos compromissos</h2>
-
-  <table>
-
-    <thead>
-      <tr>
-        <th>Compromisso</th>
-        <th>Data</th>
-        <th>Horário</th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-      @for (compromisso of compromissos; track $index) {
-
-        <tr>
-          <td>{{ compromisso.titulo }}</td>
-          <td>{{ compromisso.data }}</td>
-          <td>{{ compromisso.horario }}</td>
-        </tr>
-
-      } @empty {
-
-        <tr>
-          <td colspan="3">
-            Nenhum compromisso cadastrado.
-          </td>
-        </tr>
-
-      }
-
-    </tbody>
-
-  </table>
-
-</mat-card>
-
-<mat-card class="secao">
-
-  <h2>Minhas tarefas</h2>
-
-  @for (tarefa of tarefas; track $index) {
-
-    <div class="tarefa">
-
-      <mat-checkbox [(ngModel)]="tarefa.concluida">
-
-        <span [class.concluida]="tarefa.concluida">
-          {{ tarefa.titulo }}
-        </span>
-
-      </mat-checkbox>
+        </button>
 
     </div>
 
-  }
 
-</mat-card>
+
+    <div class="indicadores">
+
+        <mat-card class="indicador">
+
+            <p>Compromissos</p>
+            <h2>{{ totalCompromissos }}</h2>
+
+        </mat-card>
+
+        <mat-card class="indicador">
+
+            <p>Pendentes</p>
+            <h2>{{ tarefasPendentes }}</h2>
+
+        </mat-card>
+
+        <mat-card class="indicador">
+
+            <p>Concluídas</p>
+            <h2>{{ tarefasConcluidas }}</h2>
+
+        </mat-card>
+
+    </div>
+
+
+
+    <div class="resumo">
+
+
+        <mat-card class="secao">
+
+            <div class="cabecalho-secao">
+                <h2>Agenda de hoje</h2>
+            </div>
+
+            <p class="texto-secundario">
+                {{ compromissosHoje.length }}
+                compromisso(s) programado(s)
+            </p>
+
+            <div class="lista-eventos">
+
+                @for (
+                    compromisso of compromissosHoje;
+                    track compromisso.id
+                ) {
+
+                    <div class="evento-hoje">
+
+                        <span class="horario">
+                            {{ compromisso.horario }}
+                        </span>
+
+                        <div class="detalhes-evento"
+                             [style.borderLeftColor]="
+                                corCategoria(compromisso.categoriaId)
+                             ">
+
+                            <strong>
+                                {{ compromisso.titulo }}
+                            </strong>
+
+                            <p>
+                                {{ nomeCategoria(compromisso.categoriaId) }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                } @empty {
+
+                    <div class="estado-vazio">
+
+                        <p>
+                            Nenhum compromisso para hoje.
+                        </p>
+
+                    </div>
+
+                }
+
+            </div>
+
+            <div class="rodape-secao">
+
+                <a routerLink="/compromissos">
+                    Ver agenda completa
+                </a>
+
+            </div>
+
+        </mat-card>
+
+
+
+        <mat-card class="secao">
+
+            <div class="cabecalho-secao">
+                <h2>Minhas tarefas</h2>
+            </div>
+
+            <div class="cabecalho-progresso">
+
+                <span>Progresso</span>
+
+                <strong>{{ progresso }}%</strong>
+
+            </div>
+
+            <div class="barra-progresso"
+                 role="progressbar"
+                 aria-label="Progresso das tarefas"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 [attr.aria-valuenow]="progresso">
+
+                <div class="barra-preenchimento"
+                     [style.width.%]="progresso">
+                </div>
+
+            </div>
+
+            <p class="texto-progresso">
+
+                {{ tarefasConcluidas }} de
+                {{ tarefas.length }} tarefas concluídas
+
+            </p>
+
+            <div class="lista-tarefas">
+
+                @for (
+                    tarefa of tarefasPainel;
+                    track tarefa.id
+                ) {
+
+                    <div class="tarefa">
+
+                        <mat-checkbox
+                            [checked]="tarefa.concluida"
+                            (change)="alterarStatus(tarefa)">
+
+                            <span [class.concluida]="tarefa.concluida">
+
+                                {{ tarefa.titulo }}
+
+                            </span>
+
+                        </mat-checkbox>
+
+                        @if (estaAtrasada(tarefa)) {
+
+                            <span class="atrasada">
+                                Atrasada
+                            </span>
+
+                        }
+
+                    </div>
+
+                } @empty {
+
+                    <div class="estado-vazio">
+                        <p>Nenhuma tarefa cadastrada.</p>
+                    </div>
+
+                }
+
+            </div>
+
+            <div class="rodape-secao">
+
+                <a routerLink="/tarefas">
+                    Ver todas as tarefas
+                </a>
+
+            </div>
+
+        </mat-card>
+
+    </div>
+
+
+
+    <mat-card class="secao proximos">
+
+        <div class="cabecalho-secao">
+
+            <h2>Próximos compromissos</h2>
+
+            <a routerLink="/compromissos">
+                Ver todos
+            </a>
+
+        </div>
+
+        <div class="tabela">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Compromisso</th>
+                        <th>Categoria</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @for (
+                        compromisso of proximosCompromissos;
+                        track compromisso.id
+                    ) {
+
+                        <tr>
+
+                            <td>
+                                {{ compromisso.titulo }}
+                            </td>
+
+                            <td>
+
+                                <span class="cor-categoria"
+                                      [style.backgroundColor]="
+                                        corCategoria(compromisso.categoriaId)
+                                      ">
+                                </span>
+
+                                {{ nomeCategoria(compromisso.categoriaId) }}
+
+                            </td>
+
+                            <td>
+                                {{ formatarData(compromisso.data) }}
+                            </td>
+
+                            <td>
+                                {{ compromisso.horario }}
+                            </td>
+
+                        </tr>
+
+                    } @empty {
+
+                        <tr>
+
+                            <td colspan="4" class="vazio">
+
+                                Nenhum compromisso futuro cadastrado.
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </mat-card>
+
+
+
+    @if (tarefasAtrasadas > 0) {
+
+        <div class="aviso-atrasadas">
+
+            <mat-icon>schedule</mat-icon>
+
+            <span>
+
+                Você possui {{ tarefasAtrasadas }}
+                {{ tarefasAtrasadas === 1
+                    ? 'tarefa atrasada.'
+                    : 'tarefas atrasadas.' }}
+
+            </span>
+
+        </div>
+
+    }
+
+</div>

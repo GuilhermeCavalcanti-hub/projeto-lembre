@@ -1,0 +1,136 @@
+<div class="pagina-auth">
+
+    <div class="marca-auth">
+
+        <img src="imagens/logo-lembre.png"
+             alt="Ícone do Lembre">
+
+        <h1>Lembre</h1>
+
+        <p>Sua agenda pessoal, em um só lugar.</p>
+
+    </div>
+
+    <mat-card class="card-auth">
+
+        <h2>Criar conta</h2>
+
+        <p class="descricao-auth">
+            Comece a organizar sua rotina.
+        </p>
+
+        <form (ngSubmit)="cadastrar()">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Nome completo</mat-label>
+
+                <input matInput
+                       name="nome"
+                       [(ngModel)]="nome"
+                       maxlength="100"
+                       autocomplete="name"
+                       required>
+
+                <mat-icon matSuffix>person_outline</mat-icon>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>E-mail</mat-label>
+
+                <input matInput
+                       type="email"
+                       name="email"
+                       [(ngModel)]="email"
+                       maxlength="150"
+                       autocomplete="email"
+                       required>
+
+                <mat-icon matSuffix>mail_outline</mat-icon>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Senha</mat-label>
+
+                <input matInput
+                       [type]="mostrarSenha ? 'text' : 'password'"
+                       name="senha"
+                       [(ngModel)]="senha"
+                       autocomplete="new-password"
+                       required>
+
+                <button mat-icon-button
+                        matSuffix
+                        type="button"
+                        [attr.aria-label]="mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'"
+                        (click)="mostrarSenha = !mostrarSenha">
+
+                    <mat-icon>
+
+                        {{ mostrarSenha
+                            ? 'visibility_off'
+                            : 'visibility' }}
+
+                    </mat-icon>
+
+                </button>
+
+                <mat-hint>Mínimo de 8 caracteres</mat-hint>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Confirmar senha</mat-label>
+
+                <input matInput
+                       [type]="mostrarSenha ? 'text' : 'password'"
+                       name="confirmarSenha"
+                       [(ngModel)]="confirmarSenha"
+                       autocomplete="new-password"
+                       required>
+
+            </mat-form-field>
+
+            @if (mensagem) {
+
+                <p class="mensagem-erro" role="alert">
+                    {{ mensagem }}
+                </p>
+
+            }
+
+            <button mat-flat-button
+                    class="botao-auth"
+                    type="submit"
+                    [disabled]="carregando">
+
+                {{ carregando
+                    ? 'Criando conta...'
+                    : 'Criar conta' }}
+
+            </button>
+
+        </form>
+
+        <div class="link-auth">
+
+            Já possui uma conta?
+
+            <a routerLink="/login">
+                Entrar
+            </a>
+
+        </div>
+
+    </mat-card>
+
+    <p class="rodape-auth">
+        Lembre — Organize sua rotina.
+    </p>
+
+</div>

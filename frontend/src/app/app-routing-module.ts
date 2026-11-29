@@ -6,41 +6,76 @@ import { Compromissos } from './paginas/compromissos/compromissos';
 import { Categorias } from './paginas/categorias/categorias';
 import { Tarefas } from './paginas/tarefas/tarefas';
 import { Perfil } from './paginas/perfil/perfil';
+import { Login } from './paginas/login/login';
+import { Cadastro } from './paginas/cadastro/cadastro';
+
+
+import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  {
-    path: '',
-    redirectTo: 'painel',
-    pathMatch: 'full'
-  },
-  {
-    path: 'painel',
-    component: Painel
-  },
-  {
-    path: 'compromissos',
-    component: Compromissos
-  },
-  {
-    path: 'categorias',
-    component: Categorias
-  },
-  {
-    path: 'tarefas',
-    component: Tarefas
-  },
-  {
-    path: 'perfil',
-    component: Perfil
-  },
-  {
-    path: '**',
-    redirectTo: 'painel'
-  }
+
+    {
+        path: '',
+        redirectTo: 'login',
+        pathMatch: 'full'
+    },
+
+    {
+        path: 'login',
+        component: Login
+    },
+
+    {
+        path: 'cadastro',
+        component: Cadastro
+    },
+
+    {
+        path: 'painel',
+        component: Painel,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: 'compromissos',
+        component: Compromissos,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: 'categorias',
+        component: Categorias,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: 'tarefas',
+        component: Tarefas,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: 'perfil',
+        component: Perfil,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: '**',
+        redirectTo: 'login'
+    }
+
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+
+    imports: [
+        RouterModule.forRoot(routes)
+    ],
+
+    exports: [
+        RouterModule
+    ]
+
 })
 export class AppRoutingModule {}

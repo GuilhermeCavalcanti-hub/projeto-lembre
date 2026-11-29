@@ -1,0 +1,39 @@
+<div class="janela-confirmacao">
+
+    <div class="cabecalho-confirmacao">
+
+        <div class="icone-exclusao">
+            <mat-icon>delete_outline</mat-icon>
+        </div>
+
+        <h2>{{ dados.titulo }}</h2>
+
+    </div>
+
+    <mat-dialog-content>
+
+        <p>{{ dados.mensagem }}</p>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+
+        <button mat-stroked-button
+                class="botao-cancelar"
+                (click)="cancelar()">
+
+            Cancelar
+
+        </button>
+
+        <button mat-flat-button
+                class="botao-excluir"
+                (click)="confirmar()">
+
+            Excluir
+
+        </button>
+
+    </mat-dialog-actions>
+
+</div>

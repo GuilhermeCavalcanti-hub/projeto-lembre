@@ -1,11 +1,61 @@
-<div class="estrutura">
+<div class="estrutura"
+     [class.sem-menu]="!mostrarMenu"
+     (keydown.escape)="fecharMenu()">
 
-  <aside class="lateral">
-    <app-menu-lateral></app-menu-lateral>
-  </aside>
+    @if (mostrarMenu) {
 
-  <main class="conteudo">
-    <router-outlet></router-outlet>
-  </main>
+        <header class="cabecalho-mobile">
+
+            <button
+                mat-icon-button
+                class="botao-menu"
+                (click)="alternarMenu()"
+                [attr.aria-expanded]="menuAberto"
+                [attr.aria-label]="menuAberto ? 'Fechar menu' : 'Abrir menu'"
+                aria-controls="menu-principal">
+
+                <mat-icon>
+                    {{ menuAberto ? 'close' : 'menu' }}
+                </mat-icon>
+
+            </button>
+
+            <div class="marca-mobile">
+
+                <img
+                    src="imagens/logo-lembre.png"
+                    alt="">
+
+                <span>Lembre</span>
+
+            </div>
+
+        </header>
+
+        @if (menuAberto) {
+
+            <div
+                class="fundo-menu"
+                (click)="fecharMenu()">
+            </div>
+
+        }
+
+        <aside
+            id="menu-principal"
+            class="lateral"
+            [class.menu-aberto]="menuAberto">
+
+            <app-menu-lateral></app-menu-lateral>
+
+        </aside>
+
+    }
+
+    <main class="conteudo">
+
+        <router-outlet></router-outlet>
+
+    </main>
 
 </div>

@@ -2,21 +2,30 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+
+import { authInterceptor } from './interceptors/auth.interceptor';
+
 import { App } from './app';
 import { AppRoutingModule } from './app-routing-module';
 
-// Componentes do layout
+// Layout
+
 import { MenuLateral } from './layout/menu-lateral/menu-lateral';
 import { Cabecalho } from './layout/cabecalho/cabecalho';
 
-// Componentes das páginas
+// Páginas
+
 import { Painel } from './paginas/painel/painel';
 import { Compromissos } from './paginas/compromissos/compromissos';
 import { Categorias } from './paginas/categorias/categorias';
 import { Tarefas } from './paginas/tarefas/tarefas';
 import { Perfil } from './paginas/perfil/perfil';
+import { Login } from './paginas/login/login';
+import { Cadastro } from './paginas/cadastro/cadastro';
 
 // Angular Material
+
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
@@ -34,6 +43,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
+import { Confirmacao } from './confirmacao/confirmacao';
 
 @NgModule({
   declarations: [
@@ -44,13 +54,17 @@ import { MatDividerModule } from '@angular/material/divider';
     Compromissos,
     Categorias,
     Tarefas,
-    Perfil
+    Perfil,
+    Login,
+    Cadastro,
+    Confirmacao,
   ],
 
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
+
     MatToolbarModule,
     MatSidenavModule,
     MatIconModule,
@@ -67,11 +81,15 @@ import { MatDividerModule } from '@angular/material/divider';
     MatDialogModule,
     MatSnackBarModule,
     MatChipsModule,
-    MatDividerModule
+    MatDividerModule,
   ],
 
-  providers: [],
+providers: [
+    provideHttpClient(
+        withInterceptors([authInterceptor])
+    )
+],
 
-  bootstrap: [App]
+  bootstrap: [App],
 })
 export class AppModule {}

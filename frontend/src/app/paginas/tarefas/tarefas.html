@@ -1,1 +1,364 @@
-<p>tarefas works!</p>
+<div class="pagina-tarefas">
+
+    <div class="cabecalho-pagina">
+        <div>
+            <h1>Minhas tarefas</h1>
+            <p class="subtitulo">
+                Organize suas atividades e acompanhe seus prazos.
+            </p>
+        </div>
+
+        <button mat-flat-button
+                class="botao"
+                (click)="novaTarefa()">
+            <mat-icon>add</mat-icon>
+            Nova tarefa
+        </button>
+    </div>
+
+    <!-- Indicadores -->
+
+    <div class="indicadores">
+
+        <mat-card class="indicador">
+            <p>Total de tarefas</p>
+            <h2>{{ totalTarefas }}</h2>
+        </mat-card>
+
+        <mat-card class="indicador">
+            <p>Pendentes</p>
+            <h2>{{ pendentes }}</h2>
+        </mat-card>
+
+        <mat-card class="indicador">
+            <p>Concluídas</p>
+            <h2>{{ concluidas }}</h2>
+        </mat-card>
+
+    </div>
+
+    <!-- Formulário -->
+
+    <mat-card class="bloco" id="formulario-tarefa">
+
+        <h2>
+            {{ idEdicao !== null
+                ? 'Editar tarefa'
+                : 'Nova tarefa' }}
+        </h2>
+
+        <form (ngSubmit)="salvar()">
+
+            <div class="formulario">
+
+                <mat-form-field
+                    appearance="outline"
+                    class="campo-titulo">
+
+                    <mat-label>Título da tarefa</mat-label>
+
+                    <input matInput
+                           [(ngModel)]="titulo"
+                           name="titulo"
+                           required>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Prazo</mat-label>
+
+                    <input matInput
+                           type="date"
+                           [(ngModel)]="prazo"
+                           name="prazo"
+                           required>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Prioridade</mat-label>
+
+                    <mat-select
+                        [(ngModel)]="prioridade"
+                        name="prioridade">
+
+                        <mat-option value="Baixa">
+                            Baixa
+                        </mat-option>
+
+                        <mat-option value="Média">
+                            Média
+                        </mat-option>
+
+                        <mat-option value="Alta">
+                            Alta
+                        </mat-option>
+
+                    </mat-select>
+
+                </mat-form-field>
+
+                <mat-form-field
+                    appearance="outline"
+                    class="campo-compromisso">
+
+                    <mat-label>
+                        Compromisso vinculado
+                    </mat-label>
+
+                    <mat-select
+                        [(ngModel)]="compromissoId"
+                        name="compromissoId">
+
+                        <mat-option [value]="null">
+                            Nenhum compromisso
+                        </mat-option>
+
+                        @for (
+                            compromisso of compromissos;
+                            track compromisso.id
+                        ) {
+
+                            <mat-option [value]="compromisso.id">
+                                {{ compromisso.titulo }}
+                            </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                </mat-form-field>
+
+            </div>
+
+            <div class="acoes-formulario">
+
+                <button mat-flat-button
+                        class="botao"
+                        type="submit">
+
+                    {{ idEdicao !== null
+                        ? 'Salvar alterações'
+                        : 'Cadastrar tarefa' }}
+
+                </button>
+
+                @if (idEdicao !== null) {
+
+                    <button mat-stroked-button
+                            type="button"
+                            (click)="limpar()">
+                        Cancelar
+                    </button>
+
+                }
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <!-- Listagem -->
+
+    <mat-card class="bloco">
+
+        <h2>Todas as tarefas</h2>
+
+        <div class="filtros">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Pesquisar tarefa</mat-label>
+
+                <mat-icon matPrefix>search</mat-icon>
+
+                <input matInput
+                       [(ngModel)]="pesquisa">
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Status</mat-label>
+
+                <mat-select [(ngModel)]="filtroStatus">
+
+                    <mat-option value="Todas">
+                        Todas
+                    </mat-option>
+
+                    <mat-option value="Pendentes">
+                        Pendentes
+                    </mat-option>
+
+                    <mat-option value="Concluídas">
+                        Concluídas
+                    </mat-option>
+
+                    <mat-option value="Atrasadas">
+                        Atrasadas
+                    </mat-option>
+
+                </mat-select>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Prioridade</mat-label>
+
+                <mat-select [(ngModel)]="filtroPrioridade">
+
+                    <mat-option value="Todas">
+                        Todas
+                    </mat-option>
+
+                    <mat-option value="Baixa">
+                        Baixa
+                    </mat-option>
+
+                    <mat-option value="Média">
+                        Média
+                    </mat-option>
+
+                    <mat-option value="Alta">
+                        Alta
+                    </mat-option>
+
+                </mat-select>
+
+            </mat-form-field>
+
+        </div>
+
+        <div class="tabela">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tarefa</th>
+                        <th>Prazo</th>
+                        <th>Prioridade</th>
+                        <th>Compromisso</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (
+                        tarefa of tarefasFiltradas;
+                        track tarefa.id
+                    ) {
+
+                        <tr>
+
+                            <td>
+
+                                <mat-checkbox
+                                    [checked]="tarefa.concluida"
+                                    (change)="alterarStatus(tarefa)">
+
+                                    <span
+                                        [class.concluida]="tarefa.concluida">
+
+                                        {{ tarefa.titulo }}
+
+                                    </span>
+
+                                </mat-checkbox>
+
+                            </td>
+
+                            <td>
+                                {{ formatarData(tarefa.prazo) }}
+                            </td>
+
+                            <td>
+
+                                <span class="prioridade"
+                                      [class.alta]="tarefa.prioridade === 'Alta'"
+                                      [class.media]="tarefa.prioridade === 'Média'"
+                                      [class.baixa]="tarefa.prioridade === 'Baixa'">
+
+                                    {{ tarefa.prioridade }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+                                {{ nomeCompromisso(tarefa.compromissoId) }}
+                            </td>
+
+                            <td>
+
+                                @if (tarefa.concluida) {
+
+                                    <span class="status-finalizada">
+                                        Concluída
+                                    </span>
+
+                                } @else if (estaAtrasada(tarefa)) {
+
+                                    <span class="status-atrasada">
+                                        Atrasada
+                                    </span>
+
+                                } @else {
+
+                                    <span class="status-pendente">
+                                        Pendente
+                                    </span>
+
+                                }
+
+                            </td>
+
+                            <td class="acoes">
+
+                                <button mat-icon-button
+                                        aria-label="Editar tarefa"
+                                        (click)="editar(tarefa)">
+
+                                    <mat-icon>edit</mat-icon>
+
+                                </button>
+
+                                <button mat-icon-button
+                                        class="excluir"
+                                        aria-label="Excluir tarefa"
+                                        (click)="excluir(tarefa.id)">
+
+                                    <mat-icon>delete_outline</mat-icon>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    } @empty {
+
+                        <tr>
+                            <td colspan="6" class="vazio">
+                                Nenhuma tarefa encontrada.
+                            </td>
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </mat-card>
+
+</div>

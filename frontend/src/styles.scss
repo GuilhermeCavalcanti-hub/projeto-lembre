@@ -101,3 +101,1802 @@ app-painel .botao {
     gap: 15px;
   }
 }
+
+html, body {
+  font-family: Arial, sans-serif !important;
+}
+
+body *:not(mat-icon):not(.material-icons):not(.material-symbols-outlined) {
+  font-family: Arial, sans-serif !important;
+}
+
+html {
+  --mat-sys-brand-font-family: Arial, sans-serif;
+  --mat-sys-plain-font-family: Arial, sans-serif;
+  --mat-sys-body-large-font: Arial, sans-serif;
+  --mat-sys-body-medium-font: Arial, sans-serif;
+  --mat-sys-body-small-font: Arial, sans-serif;
+  --mat-sys-title-large-font: Arial, sans-serif;
+  --mat-sys-title-medium-font: Arial, sans-serif;
+  --mat-sys-label-large-font: Arial, sans-serif;
+}
+
+.cdk-overlay-container {
+  z-index: 1000 !important;
+}
+
+.mat-mdc-select-panel {
+  background-color: #ffffff !important;
+  border: 1px solid #dddddd;
+  border-radius: 6px !important;
+  padding: 4px 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.mat-mdc-option {
+  background-color: #ffffff;
+  min-height: 45px;
+}
+
+.mat-mdc-option:hover {
+  background-color: #f5f0fa !important;
+}
+
+.mat-mdc-option.mdc-list-item--selected {
+  background-color: #eee8f7 !important;
+}
+
+app-painel {
+  display: block;
+}
+
+app-painel .pagina-painel {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  color: #333333;
+}
+
+app-painel .subtitulo {
+  font-size: 14px;
+  color: #777777;
+  margin: 0;
+}
+
+app-painel .cabecalho-secao {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+app-painel .cabecalho-secao h2 {
+  font-size: 19px;
+  margin: 0 !important;
+}
+
+app-painel .cabecalho-secao a {
+  color: #7354a5 !important;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+app-painel .cabecalho-secao a:hover {
+  text-decoration: underline;
+}
+
+app-painel .cor-categoria {
+  display: inline-block !important;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+app-painel .tarefa {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+app-painel .tarefa:last-child {
+  border-bottom: none;
+}
+
+app-painel .prazo {
+  font-size: 13px;
+  color: #777777;
+}
+
+app-painel .concluida {
+  text-decoration: line-through;
+  color: #999999;
+}
+
+/* ===================================
+   LEMBRE - AGENDA E CALENDÁRIO
+=================================== */
+
+app-compromissos {
+    display: block;
+}
+
+app-compromissos .pagina-compromissos {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #333333;
+}
+
+app-compromissos .cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+app-compromissos h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+app-compromissos h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 20px;
+}
+
+app-compromissos .subtitulo {
+    color: #777777;
+    font-size: 14px;
+    margin: 0;
+}
+
+app-compromissos .bloco {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+app-compromissos .botao {
+    background-color: #9275bf !important;
+    color: white !important;
+    border-radius: 6px !important;
+}
+
+app-compromissos .botao:disabled {
+    opacity: 0.5;
+}
+
+/* Cabeçalho do calendário */
+
+app-compromissos .cabecalho-calendario,
+app-compromissos .cabecalho-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+app-compromissos .cabecalho-calendario h2,
+app-compromissos .cabecalho-secao h2 {
+    margin: 0;
+}
+
+app-compromissos .navegacao-calendario {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+app-compromissos .navegacao-calendario mat-icon {
+    color: #7354a5;
+}
+
+/* Calendário */
+
+app-compromissos .calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+app-compromissos .dia-semana {
+    text-align: center;
+    padding: 12px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #777777;
+}
+
+app-compromissos .dia-calendario,
+app-compromissos .dia-vazio {
+    min-height: 100px;
+    min-width: 0;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+}
+
+app-compromissos .dia-calendario {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 9px;
+    background-color: #ffffff;
+    color: #333333;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s;
+}
+
+app-compromissos .dia-calendario:hover {
+    background-color: #f7f3fc;
+}
+
+app-compromissos .dia-vazio {
+    background-color: #fafafa;
+}
+
+app-compromissos .numero-dia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+}
+
+app-compromissos .dia-calendario.hoje .numero-dia {
+    background-color: #9275bf;
+    color: white;
+    border-radius: 50%;
+}
+
+app-compromissos .dia-calendario.selecionado {
+    background-color: #f2edf9;
+    border-color: #9275bf;
+}
+
+app-compromissos .evento {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    background-color: #eee8f7;
+    border-left: 3px solid #9275bf;
+    border-radius: 3px;
+    padding: 5px;
+    font-size: 11px;
+    color: #555555;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+app-compromissos .mais-eventos {
+    color: #7354a5;
+    font-size: 11px;
+}
+
+/* Compromissos selecionados */
+
+app-compromissos .compromisso-dia {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background-color: #fafafa;
+    border: 1px solid #eeeeee;
+    border-left: 4px solid #9275bf;
+    border-radius: 5px;
+}
+
+app-compromissos .informacao-evento {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+app-compromissos .informacao-evento strong {
+    font-size: 14px;
+}
+
+app-compromissos .informacao-evento p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #777777;
+}
+
+app-compromissos .horario-evento {
+    color: #7354a5;
+    font-size: 14px;
+}
+
+app-compromissos .estado-vazio {
+    text-align: center;
+    padding: 25px 10px;
+    color: #999999;
+}
+
+app-compromissos .estado-vazio mat-icon {
+    color: #b6a2d3;
+    width: 36px;
+    height: 36px;
+    font-size: 36px;
+}
+
+app-compromissos .estado-vazio p {
+    font-size: 14px;
+}
+
+/* Formulário */
+
+app-compromissos .formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+}
+
+app-compromissos .descricao {
+    grid-column: 1 / -1;
+}
+
+app-compromissos mat-form-field {
+    width: 100%;
+    --mat-sys-primary: #9275bf;
+    --mat-sys-outline: #cccccc;
+    --mat-sys-corner-extra-small: 6px;
+}
+
+app-compromissos .acoes-formulario {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+app-compromissos .aviso {
+    font-size: 13px;
+    color: #a57827;
+}
+
+app-compromissos .aviso a {
+    color: #7354a5;
+}
+
+/* Pesquisa e filtros */
+
+app-compromissos .filtros {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+}
+
+/* Tabela */
+
+app-compromissos .tabela {
+    overflow-x: auto;
+}
+
+app-compromissos table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+app-compromissos th,
+app-compromissos td {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    font-size: 14px;
+    text-align: left;
+}
+
+app-compromissos th {
+    background-color: #eee8f7;
+    font-weight: 500;
+}
+
+app-compromissos tbody tr:hover {
+    background-color: #faf8fc;
+}
+
+app-compromissos .cor-categoria {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+app-compromissos .acoes {
+    white-space: nowrap;
+}
+
+app-compromissos .acoes mat-icon {
+    color: #9275bf;
+}
+
+app-compromissos .excluir mat-icon {
+    color: #c96b6b;
+}
+
+app-compromissos .vazio {
+    text-align: center;
+    color: #999999;
+}
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+
+    app-compromissos .cabecalho-pagina {
+        flex-wrap: wrap;
+    }
+
+    app-compromissos .formulario,
+    app-compromissos .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    app-compromissos .bloco {
+        padding: 15px;
+    }
+
+    app-compromissos .dia-calendario,
+    app-compromissos .dia-vazio {
+        min-height: 65px;
+    }
+
+    app-compromissos .dia-calendario {
+        padding: 4px;
+    }
+
+    app-compromissos .evento {
+        font-size: 9px;
+        padding: 3px;
+    }
+
+    app-compromissos .cabecalho-calendario,
+    app-compromissos .cabecalho-secao {
+        flex-wrap: wrap;
+    }
+}
+
+app-painel .resumo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+app-painel .resumo .secao {
+    margin: 0;
+}
+
+app-painel .tabela th,
+app-painel .tabela td {
+    border: none;
+    border-bottom: 1px solid #eeeeee;
+}
+
+app-painel .cabecalho-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+app-painel .tarefa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@media (max-width: 900px) {
+
+    app-painel .resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ajustes do Dashboard */
+
+app-painel .resumo {
+    margin-bottom: 24px !important;
+}
+
+app-painel .cabecalho-progresso {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    color: #777777;
+    font-size: 14px;
+}
+
+app-painel .cabecalho-progresso strong {
+    color: #7354a5;
+}
+
+app-painel .barra-progresso {
+    display: block !important;
+    width: 100%;
+    height: 8px;
+    background: #eee8f7;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+app-painel .barra-preenchimento {
+    height: 100%;
+    background: #9275bf;
+}
+
+app-painel .texto-progresso,
+app-painel .texto-secundario {
+    color: #888888;
+    font-size: 13px;
+}
+
+app-painel .estado-vazio {
+    text-align: center;
+    color: #999999;
+    font-size: 13px;
+    padding: 25px 0;
+}
+
+app-painel .rodape-secao {
+    border-top: 1px solid #eeeeee;
+    padding-top: 16px;
+    margin-top: 20px;
+}
+
+app-painel .rodape-secao a {
+    color: #7354a5 !important;
+    text-decoration: none !important;
+    font-size: 13px;
+}
+
+app-painel .vazio {
+    text-align: center !important;
+    color: #999999;
+}
+
+app-painel .data-atual::first-letter {
+    text-transform: uppercase;
+}
+
+/* ==================================
+   LEMBRE - TAREFAS
+================================== */
+
+app-tarefas {
+    display: block;
+}
+
+app-tarefas .pagina-tarefas {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+/* Cabeçalho */
+
+app-tarefas .cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+app-tarefas h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+app-tarefas .subtitulo {
+    font-size: 14px;
+    color: #777777;
+    margin: 0;
+}
+
+app-tarefas .botao {
+    background-color: #9275bf !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+}
+
+/* Indicadores */
+
+app-tarefas .indicadores {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+app-tarefas .indicador {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 22px;
+}
+
+app-tarefas .indicador p {
+    font-size: 14px;
+    color: #777777;
+    margin: 0 0 12px;
+}
+
+app-tarefas .indicador h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Cards */
+
+app-tarefas .bloco {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+app-tarefas .bloco h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 22px;
+}
+
+/* Formulário */
+
+app-tarefas .formulario {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+}
+
+app-tarefas .campo-titulo,
+app-tarefas .campo-compromisso {
+    grid-column: 1 / -1;
+}
+
+app-tarefas mat-form-field {
+    width: 100%;
+    --mat-sys-primary: #9275bf;
+    --mat-sys-outline: #cccccc;
+    --mat-sys-corner-extra-small: 6px;
+}
+
+app-tarefas .acoes-formulario {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Filtros */
+
+app-tarefas .filtros {
+    display: grid !important;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+/* Tabela */
+
+app-tarefas .tabela {
+    width: 100%;
+    overflow-x: auto;
+}
+
+app-tarefas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+app-tarefas th,
+app-tarefas td {
+    text-align: left;
+    padding: 13px 10px;
+    font-size: 13px;
+    border: none !important;
+    border-bottom: 1px solid #eeeeee !important;
+}
+
+app-tarefas th {
+    background: #eee8f7;
+    color: #555555;
+    font-weight: 500;
+}
+
+app-tarefas tbody tr:hover {
+    background-color: #faf8fc;
+}
+
+app-tarefas mat-checkbox {
+    --mat-sys-primary: #9275bf;
+}
+
+app-tarefas .concluida {
+    text-decoration: line-through;
+    color: #999999;
+}
+
+/* Prioridades */
+
+app-tarefas .prioridade {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+app-tarefas .prioridade.alta {
+    color: #b65e5e;
+    background-color: #fbecec;
+}
+
+app-tarefas .prioridade.media {
+    color: #a57827;
+    background-color: #fff3df;
+}
+
+app-tarefas .prioridade.baixa {
+    color: #548264;
+    background-color: #eaf4ed;
+}
+
+/* Status */
+
+app-tarefas .status-finalizada {
+    color: #548264;
+}
+
+app-tarefas .status-atrasada {
+    color: #b65e5e;
+}
+
+app-tarefas .status-pendente {
+    color: #a57827;
+}
+
+/* Ações */
+
+app-tarefas .acoes {
+    white-space: nowrap;
+}
+
+app-tarefas .acoes mat-icon {
+    color: #9275bf;
+}
+
+app-tarefas .excluir mat-icon {
+    color: #b65e5e;
+}
+
+app-tarefas .vazio {
+    padding: 30px !important;
+    text-align: center !important;
+    color: #999999;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+
+    app-tarefas .cabecalho-pagina {
+        flex-wrap: wrap;
+    }
+
+    app-tarefas .filtros {
+        grid-template-columns: 1fr;
+    }
+
+    app-tarefas .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    app-tarefas .bloco {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    app-tarefas .indicadores {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==================================
+   LEMBRE - CATEGORIAS
+================================== */
+
+app-categorias {
+    display: block;
+}
+
+app-categorias .pagina-categorias {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+/* Cabeçalho */
+
+app-categorias .cabecalho-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+app-categorias h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+app-categorias .subtitulo {
+    font-size: 14px;
+    color: #777777;
+    margin: 0;
+}
+
+app-categorias .botao {
+    background-color: #9275bf !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+}
+
+/* Formulário */
+
+app-categorias .bloco {
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+app-categorias h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 22px;
+}
+
+app-categorias .formulario {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+app-categorias mat-form-field {
+    width: 100%;
+    --mat-sys-primary: #9275bf;
+    --mat-sys-outline: #cccccc;
+    --mat-sys-corner-extra-small: 6px;
+}
+
+/* Seletor de cor */
+
+app-categorias .cor-personalizada {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+app-categorias .cor-personalizada label {
+    color: #777777;
+    font-size: 13px;
+}
+
+app-categorias .seletor-cor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+app-categorias input[type="color"] {
+    width: 42px;
+    height: 34px;
+    padding: 2px;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+app-categorias .seletor-cor span {
+    color: #777777;
+    font-size: 13px;
+}
+
+/* Paleta */
+
+app-categorias .titulo-paleta {
+    color: #777777;
+    font-size: 13px;
+    margin: 5px 0 12px;
+}
+
+app-categorias .paleta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+app-categorias .opcao-cor {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+app-categorias .opcao-cor.selecionada {
+    outline: 2px solid #7354a5;
+    outline-offset: 3px;
+}
+
+app-categorias .opcao-cor mat-icon {
+    color: #ffffff;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+app-categorias .acoes-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Listagem */
+
+app-categorias .cabecalho-listagem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+app-categorias .cabecalho-listagem h2 {
+    margin: 0;
+}
+
+app-categorias .cabecalho-listagem span {
+    font-size: 13px;
+    color: #777777;
+}
+
+app-categorias .pesquisa {
+    max-width: 420px;
+    margin-bottom: 8px;
+}
+
+/* Cards das categorias */
+
+app-categorias .lista-categorias {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+app-categorias .card-categoria {
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 20px;
+    min-width: 0;
+}
+
+app-categorias .categoria-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+app-categorias .circulo-cor {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+app-categorias .categoria-titulo h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+app-categorias .quantidade {
+    color: #888888;
+    font-size: 13px;
+    margin: 16px 0 20px;
+}
+
+app-categorias .acoes-categoria {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-top: 1px solid #eeeeee;
+    padding-top: 8px;
+    margin-top: auto;
+}
+
+app-categorias .acoes-categoria mat-icon {
+    color: #9275bf;
+}
+
+app-categorias .excluir mat-icon {
+    color: #b65e5e;
+}
+
+/* Mensagem vazia */
+
+app-categorias .estado-vazio {
+    grid-column: 1 / -1;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    text-align: center;
+    padding: 40px 20px;
+    color: #999999;
+}
+
+app-categorias .estado-vazio mat-icon {
+    color: #b6a2d3;
+    width: 36px;
+    height: 36px;
+    font-size: 36px;
+}
+
+app-categorias .estado-vazio p {
+    font-size: 14px;
+}
+
+/* Responsividade */
+
+@media (max-width: 1000px) {
+
+    app-categorias .lista-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    app-categorias .cabecalho-pagina {
+        flex-wrap: wrap;
+    }
+
+    app-categorias .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    app-categorias .lista-categorias {
+        grid-template-columns: 1fr;
+    }
+
+    app-categorias .bloco {
+        padding: 16px;
+    }
+
+}
+
+/* ==================================
+   LEMBRE - MEU PERFIL
+================================== */
+
+app-perfil {
+    display: block;
+}
+
+app-perfil .pagina-perfil {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+/* Cabeçalho */
+
+app-perfil .cabecalho-pagina {
+    margin-bottom: 25px;
+}
+
+app-perfil h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+app-perfil .subtitulo {
+    font-size: 14px;
+    color: #777777;
+    margin: 0;
+}
+
+/* Cards */
+
+app-perfil .bloco {
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+app-perfil .bloco h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+app-perfil .descricao {
+    color: #777777;
+    font-size: 13px;
+    margin: 0 0 22px;
+}
+
+/* Identificação do usuário */
+
+app-perfil .identificacao {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 22px;
+    padding: 28px;
+}
+
+app-perfil .avatar {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #eee8f7;
+    color: #7354a5;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+app-perfil .dados-usuario {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+app-perfil .dados-usuario h2 {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+app-perfil .dados-usuario p {
+    color: #777777;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+app-perfil .tipo-conta {
+    color: #7354a5;
+    font-size: 13px;
+}
+
+/* Formulário */
+
+app-perfil .formulario {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+app-perfil mat-form-field {
+    width: 100%;
+    --mat-sys-primary: #9275bf;
+    --mat-sys-outline: #cccccc;
+    --mat-sys-corner-extra-small: 6px;
+}
+
+app-perfil .botao {
+    background-color: #9275bf !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+}
+
+app-perfil .botao:disabled {
+    opacity: 0.5;
+}
+
+app-perfil .acoes-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Mensagem de sucesso */
+
+app-perfil .mensagem-sucesso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #548264;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+app-perfil .mensagem-sucesso mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Estatísticas */
+
+app-perfil .estatisticas {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+app-perfil .estatistica {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    background-color: #f7f5fa;
+    border: 1px solid #eee8f7;
+    border-radius: 6px;
+    padding: 20px;
+}
+
+app-perfil .estatistica mat-icon {
+    color: #9275bf;
+}
+
+app-perfil .estatistica strong {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+app-perfil .estatistica span {
+    color: #777777;
+    font-size: 13px;
+}
+
+app-perfil .estatistica a {
+    color: #7354a5;
+    font-size: 12px;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+app-perfil .estatistica a:hover {
+    text-decoration: underline;
+}
+
+/* Gerenciamento */
+
+app-perfil .cabecalho-gerenciamento {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+app-perfil .cabecalho-gerenciamento .descricao {
+    margin-bottom: 0;
+}
+
+app-perfil .gerenciamento {
+    border-top: 1px solid #eeeeee;
+    margin-top: 24px;
+    padding-top: 20px;
+}
+
+app-perfil .gerenciamento h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 20px;
+}
+
+/* Tabela de usuários */
+
+app-perfil .tabela {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+app-perfil table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+app-perfil th,
+app-perfil td {
+    text-align: left;
+    padding: 14px 12px;
+    font-size: 13px;
+    border: none !important;
+    border-bottom: 1px solid #eeeeee !important;
+}
+
+app-perfil th {
+    background-color: #eee8f7;
+    color: #555555;
+    font-weight: 500;
+}
+
+app-perfil .principal {
+    display: inline-block;
+    color: #7354a5;
+    background-color: #eee8f7;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+}
+
+app-perfil .acoes {
+    white-space: nowrap;
+}
+
+app-perfil .acoes mat-icon {
+    color: #9275bf;
+}
+
+app-perfil .excluir mat-icon {
+    color: #b65e5e;
+}
+
+app-perfil .excluir:disabled mat-icon {
+    color: #cccccc;
+}
+
+app-perfil .vazio {
+    text-align: center !important;
+    color: #999999;
+    padding: 25px !important;
+}
+
+/* Sobre */
+
+app-perfil .sobre p {
+    font-size: 14px;
+    color: #777777;
+    margin: 5px 0 12px;
+}
+
+app-perfil .sobre span {
+    font-size: 12px;
+    color: #999999;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+
+    app-perfil .formulario {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    app-perfil .cabecalho-gerenciamento {
+        flex-wrap: wrap;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    app-perfil .estatisticas {
+        grid-template-columns: 1fr;
+    }
+
+    app-perfil .bloco {
+        padding: 18px;
+    }
+
+    app-perfil .avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    app-perfil .dados-usuario h2 {
+        font-size: 18px;
+    }
+
+}
+
+.pagina-auth {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f7;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+
+
+.marca-auth {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.marca-auth img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 18px;
+    mix-blend-mode: multiply;
+}
+
+.marca-auth h1 {
+    color: #7354a5;
+    font-size: 32px;
+    font-weight: 600;
+    margin: 5px 0 8px;
+}
+
+.marca-auth p {
+    color: #888888;
+    font-size: 14px;
+    margin: 0;
+}
+
+
+
+.card-auth {
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    padding: 30px;
+    background-color: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+.card-auth h2 {
+    font-size: 23px;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.descricao-auth {
+    color: #777777;
+    font-size: 14px;
+    margin: 0 0 25px;
+}
+
+
+
+.card-auth form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-auth mat-form-field {
+    width: 100%;
+    --mat-sys-primary: #9275bf;
+    --mat-sys-outline: #cccccc;
+    --mat-sys-corner-extra-small: 6px;
+}
+
+.card-auth mat-icon {
+    color: #999999;
+}
+
+
+.botao-auth {
+    width: 100%;
+    height: 44px !important;
+    background-color: #9275bf !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.botao-auth:hover {
+    background-color: #8062b0 !important;
+}
+
+.botao-auth:disabled {
+    opacity: 0.6;
+}
+
+
+.mensagem-erro {
+    background-color: #fbecec;
+    color: #b65e5e;
+    border-radius: 5px;
+    font-size: 13px;
+    padding: 12px;
+    margin: 0 0 8px;
+}
+
+
+
+.link-auth {
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+}
+
+.link-auth a {
+    color: #7354a5;
+    font-weight: 500;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.link-auth a:hover {
+    text-decoration: underline;
+}
+
+.rodape-auth {
+    color: #999999;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+
+    .card-auth {
+        padding: 22px;
+    }
+
+    .marca-auth img {
+        width: 90px;
+        height: 90px;
+    }
+
+}
+
+
+app-menu-lateral {
+    display: block;
+    width: 100%;
+}
+
+app-menu-lateral .menu {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 24px 14px;
+    background-color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+app-menu-lateral .logo {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+app-menu-lateral .logo img {
+    width: 46px !important;
+    height: 46px !important;
+    max-width: 46px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+app-menu-lateral .logo span {
+    color: #7354a5;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+app-menu-lateral .titulo-menu {
+    color: #999999;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    margin: 28px 12px 10px;
+}
+
+app-menu-lateral mat-nav-list {
+    padding: 0;
+}
+
+app-menu-lateral mat-nav-list a {
+    margin-bottom: 6px;
+    border-radius: 6px !important;
+}
+
+app-menu-lateral mat-nav-list mat-icon {
+    color: #9275bf !important;
+}
+
+app-menu-lateral mat-nav-list a.ativo {
+    background-color: #eee8f7 !important;
+}
+
+app-menu-lateral mat-nav-list a:hover {
+    background-color: #f7f5fa;
+}
+
+app-menu-lateral .rodape {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+app-menu-lateral .botao-sair {
+    width: 100%;
+    color: #b65e5e !important;
+    justify-content: flex-start;
+    border-top: 1px solid #eeeeee;
+    border-radius: 0;
+    height: 48px;
+}
+
+app-menu-lateral .rodape p {
+    color: #999999;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+app-menu-lateral .logo span {
+    white-space: nowrap;
+    font-size: 28px;
+    font-weight: 600;
+    color: #7354a5;
+}
+
+app-menu-lateral .logo {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* NOTIFICAÇÕES DO LEMBRE */
+
+.notificacao-sucesso {
+    --mat-snack-bar-container-color: #edf7ef;
+    --mat-snack-bar-supporting-text-color: #326b43;
+    --mat-snack-bar-button-color: #326b43;
+}
+
+.notificacao-erro {
+    --mat-snack-bar-container-color: #fceeee;
+    --mat-snack-bar-supporting-text-color: #a94444;
+    --mat-snack-bar-button-color: #a94444;
+}
+
+.notificacao-aviso {
+    --mat-snack-bar-container-color: #fff5e2;
+    --mat-snack-bar-supporting-text-color: #946b25;
+    --mat-snack-bar-button-color: #946b25;
+}
+
+.mat-mdc-snack-bar-container {
+    margin: 20px !important;
+}
+
+@media (max-width: 1024px) {
+
+    app-painel .resumo {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    app-menu-lateral {
+        display: block;
+        width: 100%;
+    }
+
+    app-menu-lateral .menu {
+        width: 100%;
+        min-height: calc(100dvh - 64px);
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
+    app-menu-lateral .logo {
+        display: none;
+    }
+
+    app-menu-lateral mat-nav-list {
+        display: block;
+        width: 100%;
+    }
+
+    app-menu-lateral mat-nav-list a {
+        width: 100%;
+    }
+
+    app-painel .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    app-painel .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    app-painel .cabecalho {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    mat-card {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    mat-form-field {
+        max-width: 100%;
+    }
+
+    mat-card-content {
+        overflow-x: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    mat-form-field {
+        width: 100%;
+    }
+
+}

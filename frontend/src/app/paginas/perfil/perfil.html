@@ -1,1 +1,113 @@
-<p>perfil works!</p>
+<div class="pagina-perfil">
+
+    <h1>Meu perfil</h1>
+
+    <p class="subtitulo">
+        Gerencie suas informações pessoais.
+    </p>
+
+    <mat-card class="cartao-perfil">
+
+        <div class="identificacao">
+
+            <div class="avatar">
+                <mat-icon>person</mat-icon>
+            </div>
+
+            <div>
+                <h2>{{ usuario?.nome }}</h2>
+                <p>{{ usuario?.email }}</p>
+                <span class="tipo-conta">Conta pessoal</span>
+            </div>
+
+        </div>
+
+    </mat-card>
+
+    <mat-card class="cartao-perfil">
+
+        <h2>Informações pessoais</h2>
+
+        <p class="descricao">
+            Atualize seu nome e endereço de e-mail.
+        </p>
+
+        <div class="formulario">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Nome completo</mat-label>
+
+                <input matInput
+                       [(ngModel)]="nome">
+
+                <mat-icon matSuffix>person</mat-icon>
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>E-mail</mat-label>
+
+                <input matInput
+                       type="email"
+                       [(ngModel)]="email">
+
+                <mat-icon matSuffix>mail</mat-icon>
+
+            </mat-form-field>
+
+        </div>
+
+        @if (mensagem) {
+
+            <div class="mensagem-sucesso">
+                <mat-icon>check_circle</mat-icon>
+                {{ mensagem }}
+            </div>
+
+        }
+
+        <div class="acoes">
+
+            <button mat-stroked-button
+                    (click)="cancelar()">
+                Cancelar
+            </button>
+
+            <button mat-flat-button
+                    class="botao-salvar"
+                    [disabled]="!usuario"
+                    (click)="salvar()">
+
+                Salvar alterações
+
+            </button>
+
+        </div>
+
+    </mat-card>
+
+    <mat-card class="cartao-perfil zona-perigo">
+
+        <h2>Excluir conta</h2>
+
+        <p class="descricao">
+            Exclua permanentemente sua conta do Lembre.
+            Antes, será necessário excluir seus registros vinculados.
+        </p>
+
+        <button mat-stroked-button
+                class="botao-excluir"
+                [disabled]="!usuario"
+                (click)="excluirConta()">
+
+            <mat-icon>delete_outline</mat-icon>
+
+            Excluir minha conta
+
+        </button>
+
+    </mat-card>
+
+</div>

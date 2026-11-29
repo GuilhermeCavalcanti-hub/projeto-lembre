@@ -1,143 +1,237 @@
 <div class="pagina-categorias">
 
-  <h1>Categorias</h1>
+    <!-- Cabeçalho -->
 
-  <p class="subtitulo">
-    Organize seus compromissos por categorias.
-  </p>
+    <div class="cabecalho-pagina">
 
-  <mat-card class="bloco">
+        <div>
 
-    <h2>
-      {{ idEdicao === null ? 'Nova categoria' : 'Editar categoria' }}
-    </h2>
+            <h1>Minhas categorias</h1>
 
-    <form (ngSubmit)="salvar()">
-
-      <div class="formulario">
-
-        <mat-form-field appearance="outline">
-
-          <mat-label>Nome da categoria</mat-label>
-
-          <input
-            matInput
-            name="nome"
-            [(ngModel)]="nome"
-            placeholder="Ex: Faculdade"
-            required>
-
-        </mat-form-field>
-
-        <div class="campo-cor">
-
-          <label>Cor da categoria</label>
-
-          <input
-            type="color"
-            name="cor"
-            [(ngModel)]="cor">
+            <p class="subtitulo">
+                Organize seus compromissos por assunto.
+            </p>
 
         </div>
 
-      </div>
+        <button mat-flat-button
+                class="botao"
+                (click)="novaCategoria()">
 
-      <button
-        mat-flat-button
-        class="botao-roxo"
-        type="submit">
-
-        {{ idEdicao === null ? 'Cadastrar' : 'Salvar alterações' }}
-
-      </button>
-
-      @if (idEdicao !== null) {
-
-        <button
-          mat-button
-          type="button"
-          (click)="limpar()">
-
-          Cancelar
+            <mat-icon>add</mat-icon>
+            Nova categoria
 
         </button>
 
-      }
+    </div>
 
-    </form>
+    <!-- Formulário -->
 
-  </mat-card>
+    <mat-card class="bloco" id="formulario-categoria">
 
-  <mat-card class="bloco">
+        <h2>
 
-    <h2>Categorias cadastradas</h2>
+            {{ idEdicao !== null
+                ? 'Editar categoria'
+                : 'Nova categoria' }}
 
-    <table>
+        </h2>
 
-      <thead>
-        <tr>
-          <th>Cor</th>
-          <th>Nome</th>
-          <th>Ações</th>
-        </tr>
-      </thead>
+        <form (ngSubmit)="salvar()">
 
-      <tbody>
+            <div class="formulario">
 
-        @for (categoria of categorias; track categoria.id) {
+                <mat-form-field appearance="outline">
 
-          <tr>
+                    <mat-label>Nome da categoria</mat-label>
 
-            <td>
-              <span
-                class="amostra-cor"
-                [style.backgroundColor]="categoria.cor">
-              </span>
-            </td>
+                    <input matInput
+                           [(ngModel)]="nome"
+                           name="nome"
+                           maxlength="100"
+                           placeholder="Ex: Faculdade"
+                           required>
 
-            <td>{{ categoria.nome }}</td>
+                </mat-form-field>
 
-            <td>
+                <div class="cor-personalizada">
 
-              <button
-                mat-icon-button
-                title="Editar"
-                aria-label="Editar categoria"
-                (click)="editar(categoria)">
+                    <label for="corCategoria">
+                        Cor da categoria
+                    </label>
 
-                <mat-icon>edit</mat-icon>
+                    <div class="seletor-cor">
 
-              </button>
+                        <input type="color"
+                               id="corCategoria"
+                               name="cor"
+                               [(ngModel)]="cor">
 
-              <button
-                mat-icon-button
-                class="excluir"
-                title="Excluir"
-                aria-label="Excluir categoria"
-                (click)="excluir(categoria.id)">
+                        <span>{{ cor }}</span>
 
-                <mat-icon>delete</mat-icon>
+                    </div>
 
-              </button>
+                </div>
 
-            </td>
+            </div>
 
-          </tr>
+            <!-- Paleta de cores -->
+
+            <p class="titulo-paleta">
+                Escolha uma cor
+            </p>
+
+            <div class="paleta">
+
+                @for (opcao of cores; track opcao) {
+
+                    <button type="button"
+                            class="opcao-cor"
+                            [style.backgroundColor]="opcao"
+                            [class.selecionada]="cor === opcao"
+                            [attr.aria-label]="'Selecionar cor ' + opcao"
+                            [attr.aria-pressed]="cor === opcao"
+                            (click)="selecionarCor(opcao)">
+
+                        @if (cor === opcao) {
+
+                            <mat-icon>check</mat-icon>
+
+                        }
+
+                    </button>
+
+                }
+
+            </div>
+
+            <div class="acoes-formulario">
+
+                <button mat-flat-button
+                        class="botao"
+                        type="submit">
+
+                    {{ idEdicao !== null
+                        ? 'Salvar alterações'
+                        : 'Cadastrar categoria' }}
+
+                </button>
+
+                @if (idEdicao !== null) {
+
+                    <button mat-stroked-button
+                            type="button"
+                            (click)="limpar()">
+
+                        Cancelar
+
+                    </button>
+
+                }
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <!-- Categorias cadastradas -->
+
+    <div class="cabecalho-listagem">
+
+        <h2>Categorias cadastradas</h2>
+
+        <span>
+
+            {{ totalCategorias }}
+
+            {{ totalCategorias === 1
+                ? 'categoria'
+                : 'categorias' }}
+
+        </span>
+
+    </div>
+
+    <mat-form-field
+        appearance="outline"
+        class="pesquisa">
+
+        <mat-label>Pesquisar categoria</mat-label>
+
+        <mat-icon matPrefix>search</mat-icon>
+
+        <input matInput
+               [(ngModel)]="pesquisa">
+
+    </mat-form-field>
+
+    <!-- Cards -->
+
+    <div class="lista-categorias">
+
+        @for (
+            categoria of categoriasFiltradas;
+            track categoria.id
+        ) {
+
+            <mat-card class="card-categoria">
+
+                <div class="categoria-titulo">
+
+                    <span class="circulo-cor"
+                          [style.backgroundColor]="categoria.cor">
+                    </span>
+
+                    <h3>{{ categoria.nome }}</h3>
+
+                </div>
+
+                <p class="quantidade">
+
+                    {{ quantidadeCompromissos(categoria.id) }}
+
+                    {{ quantidadeCompromissos(categoria.id) === 1
+                        ? 'compromisso'
+                        : 'compromissos' }}
+
+                </p>
+
+                <div class="acoes-categoria">
+
+                    <button mat-icon-button
+                            aria-label="Editar categoria"
+                            (click)="editar(categoria)">
+
+                        <mat-icon>edit</mat-icon>
+
+                    </button>
+
+                    <button mat-icon-button
+                            class="excluir"
+                            aria-label="Excluir categoria"
+                            (click)="excluir(categoria.id)">
+
+                        <mat-icon>delete_outline</mat-icon>
+
+                    </button>
+
+                </div>
+
+            </mat-card>
 
         } @empty {
 
-          <tr>
-            <td colspan="3" class="vazio">
-              Nenhuma categoria cadastrada.
-            </td>
-          </tr>
+            <div class="estado-vazio">
+
+                <mat-icon>folder_open</mat-icon>
+
+                <p>Nenhuma categoria encontrada.</p>
+
+            </div>
 
         }
 
-      </tbody>
-
-    </table>
-
-  </mat-card>
+    </div>
 
 </div>

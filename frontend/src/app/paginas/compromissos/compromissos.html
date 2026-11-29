@@ -1,1 +1,459 @@
-<p>compromissos works!</p>
+<div class="pagina-compromissos">
+
+    <div class="cabecalho-pagina">
+        <div>
+            <h1>Minha agenda</h1>
+            <p class="subtitulo">
+                Organize seus compromissos e sua rotina.
+            </p>
+        </div>
+
+        <button mat-flat-button
+                class="botao"
+                (click)="novoCompromisso()">
+
+            <mat-icon>add</mat-icon>
+            Novo compromisso
+
+        </button>
+    </div>
+
+    <!-- CALENDÁRIO -->
+
+    <mat-card class="bloco">
+
+        <div class="cabecalho-calendario">
+
+            <h2>
+                {{ meses[mesAtual] }} de {{ anoAtual }}
+            </h2>
+
+            <div class="navegacao-calendario">
+
+                <button mat-stroked-button
+                        (click)="voltarHoje()">
+                    Hoje
+                </button>
+
+                <button mat-icon-button
+                        aria-label="Mês anterior"
+                        (click)="mesAnterior()">
+                    <mat-icon>chevron_left</mat-icon>
+                </button>
+
+                <button mat-icon-button
+                        aria-label="Próximo mês"
+                        (click)="proximoMes()">
+                    <mat-icon>chevron_right</mat-icon>
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="calendario">
+
+            @for (semana of diasSemana; track semana) {
+
+                <div class="dia-semana">
+                    {{ semana }}
+                </div>
+
+            }
+
+            @for (dia of diasCalendario; track $index) {
+
+                @if (dia !== null) {
+
+                    <button
+                        type="button"
+                        class="dia-calendario"
+                        [class.hoje]="ehHoje(dia)"
+                        [class.selecionado]="dia === diaSelecionado"
+                        [attr.aria-pressed]="dia === diaSelecionado"
+                        (click)="selecionarDia(dia)">
+
+                        <span class="numero-dia">
+                            {{ dia }}
+                        </span>
+
+                        @for (
+                            compromisso of compromissosDoDia(dia).slice(0, 2);
+                            track compromisso.id
+                        ) {
+
+                            <span class="evento"
+                                  [style.borderLeftColor]="
+                                    corCategoria(compromisso.categoriaId)
+                                  ">
+
+                                {{ compromisso.titulo }}
+
+                            </span>
+
+                        }
+
+                        @if (compromissosDoDia(dia).length > 2) {
+
+                            <span class="mais-eventos">
+                                +{{ compromissosDoDia(dia).length - 2 }}
+                            </span>
+
+                        }
+
+                    </button>
+
+                } @else {
+
+                    <div class="dia-vazio"></div>
+
+                }
+
+            }
+
+        </div>
+
+    </mat-card>
+
+    <!-- COMPROMISSOS DO DIA -->
+
+    <mat-card class="bloco">
+
+        <div class="cabecalho-secao">
+
+            <h2>
+                Compromissos de {{ diaSelecionado }}
+                de {{ meses[mesAtual].toLowerCase() }}
+            </h2>
+
+            <button mat-button
+                    (click)="novoCompromisso()">
+                <mat-icon>add</mat-icon>
+                Adicionar
+            </button>
+
+        </div>
+
+        @for (
+            compromisso of compromissosSelecionados;
+            track compromisso.id
+        ) {
+
+            <div class="compromisso-dia"
+                 [style.borderLeftColor]="
+                    corCategoria(compromisso.categoriaId)
+                 ">
+
+                <div class="informacao-evento">
+
+                    <strong>
+                        {{ compromisso.titulo }}
+                    </strong>
+
+                    <p>
+                        {{ nomeCategoria(compromisso.categoriaId) }}
+                    </p>
+
+                    @if (compromisso.descricao) {
+
+                        <p>{{ compromisso.descricao }}</p>
+
+                    }
+
+                </div>
+
+                <span class="horario-evento">
+                    {{ compromisso.horario }}
+                </span>
+
+                <button mat-icon-button
+                        aria-label="Editar compromisso"
+                        (click)="editar(compromisso)">
+
+                    <mat-icon>edit</mat-icon>
+
+                </button>
+
+            </div>
+
+        } @empty {
+
+            <div class="estado-vazio">
+
+                <mat-icon>event_available</mat-icon>
+
+                <p>Nenhum compromisso para este dia.</p>
+
+            </div>
+
+        }
+
+    </mat-card>
+
+    <!-- FORMULÁRIO -->
+
+    <mat-card class="bloco" id="formulario-compromisso">
+
+        <h2>
+            {{ idEdicao !== null
+                ? 'Editar compromisso'
+                : 'Novo compromisso' }}
+        </h2>
+
+        <form (ngSubmit)="salvar()">
+
+            <div class="formulario">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Título</mat-label>
+
+                    <input matInput
+                           [(ngModel)]="titulo"
+                           name="titulo"
+                           required>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Categoria</mat-label>
+
+                    <mat-select
+                        [(ngModel)]="categoriaId"
+                        name="categoriaId"
+                        required>
+
+                        @for (
+                            categoria of categorias;
+                            track categoria.id
+                        ) {
+
+                            <mat-option [value]="categoria.id">
+                                {{ categoria.nome }}
+                            </mat-option>
+
+                        }
+
+                    </mat-select>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Data</mat-label>
+
+                    <input matInput
+                           type="date"
+                           [(ngModel)]="data"
+                           name="data"
+                           required>
+
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>Horário</mat-label>
+
+                    <input matInput
+                           type="time"
+                           [(ngModel)]="horario"
+                           name="horario"
+                           required>
+
+                </mat-form-field>
+
+                <mat-form-field
+                    appearance="outline"
+                    class="descricao">
+
+                    <mat-label>Descrição</mat-label>
+
+                    <textarea matInput
+                              rows="3"
+                              [(ngModel)]="descricao"
+                              name="descricao">
+                    </textarea>
+
+                </mat-form-field>
+
+            </div>
+
+            @if (categorias.length === 0) {
+
+                <p class="aviso">
+                    Cadastre uma categoria antes de criar
+                    um compromisso.
+                    <a routerLink="/categorias">
+                        Criar categoria
+                    </a>
+                </p>
+
+            }
+
+            <div class="acoes-formulario">
+
+                <button mat-flat-button
+                        class="botao"
+                        type="submit"
+                        [disabled]="categorias.length === 0">
+
+                    {{ idEdicao !== null
+                        ? 'Salvar alterações'
+                        : 'Cadastrar compromisso' }}
+
+                </button>
+
+                @if (idEdicao !== null) {
+
+                    <button mat-stroked-button
+                            type="button"
+                            (click)="limpar()">
+
+                        Cancelar
+
+                    </button>
+
+                }
+
+            </div>
+
+        </form>
+
+    </mat-card>
+
+    <!-- LISTAGEM E FILTROS -->
+
+    <mat-card class="bloco">
+
+        <h2>Todos os compromissos</h2>
+
+        <div class="filtros">
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Pesquisar compromisso</mat-label>
+
+                <mat-icon matPrefix>search</mat-icon>
+
+                <input matInput
+                       [(ngModel)]="pesquisa">
+
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+
+                <mat-label>Filtrar por categoria</mat-label>
+
+                <mat-select [(ngModel)]="filtroCategoria">
+
+                    <mat-option [value]="null">
+                        Todas as categorias
+                    </mat-option>
+
+                    @for (
+                        categoria of categorias;
+                        track categoria.id
+                    ) {
+
+                        <mat-option [value]="categoria.id">
+                            {{ categoria.nome }}
+                        </mat-option>
+
+                    }
+
+                </mat-select>
+
+            </mat-form-field>
+
+        </div>
+
+        <div class="tabela">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Compromisso</th>
+                        <th>Categoria</th>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @for (
+                        compromisso of compromissosFiltrados;
+                        track compromisso.id
+                    ) {
+
+                        <tr>
+
+                            <td>
+                                {{ compromisso.titulo }}
+                            </td>
+
+                            <td>
+
+                                <span class="cor-categoria"
+                                      [style.backgroundColor]="
+                                        corCategoria(compromisso.categoriaId)
+                                      ">
+                                </span>
+
+                                {{ nomeCategoria(compromisso.categoriaId) }}
+
+                            </td>
+
+                            <td>
+                                {{ formatarData(compromisso.data) }}
+                            </td>
+
+                            <td>
+                                {{ compromisso.horario }}
+                            </td>
+
+                            <td class="acoes">
+
+                                <button mat-icon-button
+                                        aria-label="Editar"
+                                        (click)="editar(compromisso)">
+
+                                    <mat-icon>edit</mat-icon>
+
+                                </button>
+
+                                <button mat-icon-button
+                                        class="excluir"
+                                        aria-label="Excluir"
+                                        (click)="excluir(compromisso.id)">
+
+                                    <mat-icon>delete_outline</mat-icon>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                                       } @empty {
+
+                        <tr>
+                            <td colspan="5" class="vazio">
+                                Nenhum compromisso encontrado.
+                            </td>
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </mat-card>
+
+</div>

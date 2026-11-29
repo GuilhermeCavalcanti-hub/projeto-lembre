@@ -1,0 +1,137 @@
+:host {
+    display: block;
+}
+
+.pagina-perfil {
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333333;
+}
+
+h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+}
+
+.subtitulo {
+    color: #888888;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.cartao-perfil {
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    box-shadow: none;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.identificacao {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: #eee8f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar mat-icon {
+    color: #9275bf;
+    font-size: 42px;
+    width: 42px;
+    height: 42px;
+}
+
+.identificacao h2 {
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.identificacao p {
+    font-size: 14px;
+    color: #777777;
+    margin: 0 0 12px;
+}
+
+.tipo-conta {
+    background: #eee8f7;
+    color: #7354a5;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.cartao-perfil h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.descricao {
+    color: #888888;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.formulario mat-form-field {
+    width: 100%;
+}
+
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.botao-salvar {
+    background: #9275bf !important;
+    color: white !important;
+    border-radius: 6px;
+}
+
+.mensagem-sucesso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #43875a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.zona-perigo h2 {
+    color: #b65e5e;
+}
+
+.botao-excluir {
+    color: #b65e5e !important;
+    border-color: #d8aaaa !important;
+    align-self: flex-start;
+    border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes {
+        flex-wrap: wrap;
+    }
+
+}

@@ -1,0 +1,140 @@
+.pagina-compromissos {
+  font-family: inherit;
+  color: #333333;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.subtitulo {
+  color: #777777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.bloco {
+  background: #ffffff !important;
+  border: 1px solid #d5d5d5 !important;
+  border-radius: 8px !important;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: none !important;
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 25px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 20px;
+}
+
+mat-form-field {
+  width: 100%;
+
+  --mat-sys-outline: #cccccc;
+  --mat-sys-primary: #9275bf;
+  --mat-sys-corner-extra-small: 6px;
+  --mat-sys-on-surface: #333333;
+  --mat-sys-on-surface-variant: #777777;
+}
+
+.descricao {
+  grid-column: 1 / -1;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.botao-roxo {
+  background-color: #9275bf !important;
+  color: white !important;
+  border-radius: 5px !important;
+  padding: 0 25px;
+}
+
+.botao-roxo:disabled {
+  opacity: 0.5;
+}
+
+.tabela {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #eee8f7;
+  text-align: left;
+  font-weight: 500;
+  color: #555555;
+}
+
+th, td {
+  padding: 14px;
+  border: 1px solid #dddddd;
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: #faf8fc;
+}
+
+.cor-categoria {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+mat-icon {
+  color: #7354a5;
+}
+
+.excluir mat-icon {
+  color: #b94a48;
+}
+
+.vazio {
+  text-align: center;
+  color: #888888;
+}
+
+small {
+  display: block;
+  color: #777777;
+  margin-top: 5px;
+}
+
+.aviso {
+  background-color: #f5f0fa;
+  border: 1px solid #e0d5ee;
+  border-radius: 5px;
+  padding: 12px;
+  color: #7354a5;
+  font-size: 14px;
+}
+
+.aviso a {
+  color: #7354a5;
+}
+
+@media (max-width: 800px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
