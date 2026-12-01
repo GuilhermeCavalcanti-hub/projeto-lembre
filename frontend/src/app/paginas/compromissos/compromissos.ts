@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Compromisso } from '../../modelos/compromisso.model';
 import { Categoria } from '../../modelos/categoria.model';
 import { ApiService } from '../../servicos/api.service';
@@ -13,8 +13,16 @@ import { ConfirmacaoService } from '../../servicos/confirmacao.service';
 })
 export class Compromissos {
 
-    compromissos: Compromisso[] = [];
-    categorias: Categoria[] = [];
+ private listaCompromissos = signal<Compromisso[]>([]);
+private listaCategorias = signal<Categoria[]>([]);
+
+get compromissos(): Compromisso[] {
+    return this.listaCompromissos();
+}
+
+get categorias(): Categoria[] {
+    return this.listaCategorias();
+}
 
     titulo = '';
     descricao = '';
@@ -24,7 +32,6 @@ export class Compromissos {
     categoriaId: number | null = null;
     idEdicao: number | null = null;
 
-    // Calendário
     hoje = new Date();
 
     mesAtual = this.hoje.getMonth();
@@ -44,37 +51,37 @@ export class Compromissos {
         'Qui', 'Sex', 'Sáb'
     ];
 
-    // Pesquisa e filtros
+
     pesquisa = '';
     filtroCategoria: number | null = null;
 
     constructor(
     private api: ApiService,
-    private cdr: ChangeDetectorRef,
     private notificacao: NotificacaoService,
     private confirmacao: ConfirmacaoService
 ) {
     this.carregar();
 }
 
-    carregar(): void {
+carregar(): void {
 
-        this.api.listar<Compromisso>('compromissos').subscribe({
-            next: dados => {
-                this.compromissos = dados;
-            },
-            error: erro => this.api.tratarErro(erro)
-        });
+    this.api.listar<Compromisso>('compromissos').subscribe({
+        next: dados => {
+            this.listaCompromissos.set(dados);
+        },
+        error: erro => this.api.tratarErro(erro)
+    });
 
-        this.api.listar<Categoria>('categorias').subscribe({
-            next: dados => {
-                this.categorias = dados;
-            },
-            error: erro => this.api.tratarErro(erro)
-        });
-    }
+    this.api.listar<Categoria>('categorias').subscribe({
+        next: dados => {
+            this.listaCategorias.set(dados);
+        },
+        error: erro => this.api.tratarErro(erro)
+    });
 
-    // Gerar os dias do calendário
+}
+
+
     get diasCalendario(): (number | null)[] {
 
         const primeiroDia = new Date(
@@ -290,6 +297,55 @@ export class Compromissos {
         });
 
     }
+
+}
+
+// Concluir ou reabrir compromisso
+alterarStatus(compromisso: Compromisso): void {
+
+    const concluido = !compromisso.concluido;
+
+    this.api.alterarStatusCompromisso(
+        compromisso.id,
+        concluido
+    ).subscribe({
+
+        next: () => {
+
+            this.notificacao.sucesso(
+                concluido
+                    ? 'Compromisso concluído com sucesso!'
+                    : 'Compromisso reaberto com sucesso!'
+            );
+
+            this.carregar();
+
+        },
+
+        error: erro => this.api.tratarErro(erro)
+
+    });
+
+}
+
+
+formatarConclusao(data: string | null): string {
+
+    if (!data) {
+        return '';
+    }
+
+    const dataUTC = data.replace(' ', 'T');
+
+    const dataCompleta = /Z$|[+-]\d{2}:\d{2}$/.test(dataUTC)
+        ? dataUTC
+        : dataUTC + 'Z';
+
+    return new Date(dataCompleta).toLocaleString('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        dateStyle: 'short',
+        timeStyle: 'short'
+    });
 
 }
 

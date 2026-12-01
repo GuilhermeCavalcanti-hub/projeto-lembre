@@ -138,3 +138,31 @@ small {
     grid-template-columns: 1fr;
   }
 }
+
+/* Status dos compromissos */
+
+.status-concluido {
+    color: #2e7d32;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.status-concluido small {
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.status-pendente {
+    color: #b7791f;
+    font-weight: 500;
+}
+
+.botao-concluir {
+    color: #2e7d32 !important;
+}
+
+.botao-concluir:hover {
+    background-color: #e8f5e9;
+}

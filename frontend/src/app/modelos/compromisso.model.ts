@@ -6,4 +6,6 @@ export interface Compromisso {
   horario: string;
   categoriaId: number;
   usuarioId: number;
+  concluido: boolean;
+  dataConclusao: string | null;
 }

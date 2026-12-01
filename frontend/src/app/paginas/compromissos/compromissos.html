@@ -377,8 +377,10 @@
                         <th>Compromisso</th>
                         <th>Categoria</th>
                         <th>Data</th>
-                        <th>Horário</th>
+                       <th>Horário</th>
+                        <th>Status</th>
                         <th>Ações</th>
+
                     </tr>
                 </thead>
 
@@ -415,7 +417,43 @@
                                 {{ compromisso.horario }}
                             </td>
 
+                            <td>
+    @if (compromisso.concluido) {
+
+        <div class="status-concluido">
+            <strong>✓ Concluído</strong>
+
+            <small>
+                {{ formatarConclusao(compromisso.dataConclusao) }}
+            </small>
+        </div>
+
+    } @else {
+
+        <span class="status-pendente">
+            Pendente
+        </span>
+
+    }
+</td>
+
                             <td class="acoes">
+
+                                <button mat-icon-button
+        class="botao-concluir"
+        [title]="compromisso.concluido
+            ? 'Reabrir compromisso'
+            : 'Concluir compromisso'"
+        [attr.aria-label]="compromisso.concluido
+            ? 'Reabrir compromisso'
+            : 'Concluir compromisso'"
+        (click)="alterarStatus(compromisso)">
+
+    <mat-icon>
+        {{ compromisso.concluido ? 'undo' : 'check_circle' }}
+    </mat-icon>
+
+</button>
 
                                 <button mat-icon-button
                                         aria-label="Editar"
@@ -441,7 +479,7 @@
                                        } @empty {
 
                         <tr>
-                            <td colspan="5" class="vazio">
+                            <td colspan="6" class="vazio">
                                 Nenhum compromisso encontrado.
                             </td>
                         </tr>

@@ -241,4 +241,59 @@ router.delete('/:id', async (req, res) => {
 
 });
 
+router.patch('/:id/status', async (req, res) => {
+
+    try {
+
+        const { concluido } = req.body;
+
+        if (typeof concluido !== 'boolean') {
+
+            return res.status(400).json({
+                mensagem: 'Status inválido.'
+            });
+
+        }
+
+        const [resultado] = await conexao.query(`
+            UPDATE compromissos
+            SET dataConclusao = CASE
+                    WHEN ? = 1 THEN COALESCE(dataConclusao, UTC_TIMESTAMP())
+                    ELSE NULL
+                END,
+                concluido = ?
+            WHERE id = ? AND usuarioId = ?
+        `, [
+            concluido,
+            concluido,
+            req.params.id,
+            req.usuario.id
+        ]);
+
+        if (resultado.affectedRows === 0) {
+
+            return res.status(404).json({
+                mensagem: 'Compromisso não encontrado.'
+            });
+
+        }
+
+        res.json({
+            mensagem: concluido
+                ? 'Compromisso concluído com sucesso!'
+                : 'Compromisso reaberto com sucesso!'
+        });
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        res.status(500).json({
+            mensagem: 'Erro ao alterar status do compromisso.'
+        });
+
+    }
+
+});
+
 module.exports = router;
